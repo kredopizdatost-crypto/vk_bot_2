@@ -1,0 +1,17 @@
+name: Ping Bot - 2
+
+on:
+  schedule:
+    # Пинг каждые 26 минут СО СДВИГОМ: 13 и 39 минуты
+    - cron: '13,39 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Render bot
+        run: |
+          echo "🔍 Пингую бота (Аккаунт 2)..."
+          curl -s -o /dev/null -w "Status: %{http_code}\n" "https://vk-bot-t9cv.onrender.com/ping"
+          echo "✅ Пинг отправлен!"
